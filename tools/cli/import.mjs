@@ -4,7 +4,7 @@ import process from "node:process";
 import YAML from "yaml";
 import { loadNaming, reviewImport, typeOf } from "../core/import-review.mjs";
 
-const root = path.resolve(process.env.AGENT_HERNES_MANAGER_ROOT ?? path.resolve(import.meta.dirname, "../.."));
+const root = path.resolve(process.env.AGENT_HARNESS_MANAGER_ROOT ?? path.resolve(import.meta.dirname, "../.."));
 const args = Object.fromEntries(process.argv.slice(2).filter((_, index, all) => index % 2 === 0).map((key, index) => [key, process.argv.slice(2)[index * 2 + 1] ?? true]));
 const sourceId = args["--source"];
 const source = args["--from"];

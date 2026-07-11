@@ -14,12 +14,12 @@ const buildId = await sourceFingerprint(process.cwd());
 if (await isReady(url)) {
   const runningBuildId = await runningBuild(url);
   if (runningBuildId === buildId) {
-    console.log(`Agent Hernes Manager は既に起動しています: ${url}`);
+    console.log(`Agent Harness Manager は既に起動しています: ${url}`);
     if (openOnStart) await openBrowser(url);
     else console.log("ブラウザは自動で開きません。");
     process.exit(0);
   }
-  console.log("古い Agent Hernes Manager を検出しました。現在のソースで再起動します。");
+  console.log("古い Agent Harness Manager を検出しました。現在のソースで再起動します。");
   await stopExistingServer(port);
   await waitForStopped(url, startupTimeoutMs);
 }
@@ -40,8 +40,8 @@ try {
   await waitForServer(url, startupTimeoutMs);
   if (openOnStart) {
     await openBrowser(url);
-    console.log(`Agent Hernes Manager をブラウザで開きました: ${url}`);
-  } else console.log(`Agent Hernes Manager を起動しました（ブラウザは自動で開きません）: ${url}`);
+    console.log(`Agent Harness Manager をブラウザで開きました: ${url}`);
+  } else console.log(`Agent Harness Manager を起動しました（ブラウザは自動で開きません）: ${url}`);
 } catch (error) {
   if (!server.killed) server.kill("SIGTERM");
   console.error(error instanceof Error ? error.message : String(error));
@@ -52,7 +52,7 @@ await new Promise((resolve) => server.on("exit", resolve));
 async function waitForServer(target, timeoutMs) {
   const started = Date.now();
   while (Date.now() - started < timeoutMs) { if (await isReady(target)) return; await new Promise((resolve) => setTimeout(resolve, 200)); }
-  throw new Error(`Agent Hernes Manager の起動待ちがタイムアウトしました: ${target}`);
+  throw new Error(`Agent Harness Manager の起動待ちがタイムアウトしました: ${target}`);
 }
 async function isReady(target) { try { return (await fetch(target, { cache: "no-store" })).ok; } catch { return false; } }
 async function runningBuild(target) {
@@ -69,15 +69,15 @@ async function sourceFingerprint(root) {
 async function stopExistingServer(currentPort) {
   let stdout;
   try { ({ stdout } = await execFileAsync("lsof", ["-tiTCP:" + currentPort, "-sTCP:LISTEN"])); }
-  catch (error) { if (error.code === 1) throw new Error(`起動中の Agent Hernes Manager (${currentPort}) の停止対象を特定できません。`); throw error; }
+  catch (error) { if (error.code === 1) throw new Error(`起動中の Agent Harness Manager (${currentPort}) の停止対象を特定できません。`); throw error; }
   const pids = stdout.split(/\s+/).filter(Boolean).map(Number).filter((pid) => Number.isInteger(pid) && pid !== process.pid);
-  if (!pids.length) throw new Error(`起動中の Agent Hernes Manager (${currentPort}) の停止対象を特定できません。`);
+  if (!pids.length) throw new Error(`起動中の Agent Harness Manager (${currentPort}) の停止対象を特定できません。`);
   for (const pid of pids) process.kill(pid, "SIGTERM");
 }
 async function waitForStopped(target, timeoutMs) {
   const started = Date.now();
   while (Date.now() - started < timeoutMs) { if (!await isReady(target)) return; await new Promise((resolve) => setTimeout(resolve, 100)); }
-  throw new Error("古い Agent Hernes Manager を停止できませんでした。起動元のプロセスを終了してから再実行してください。");
+  throw new Error("古い Agent Harness Manager を停止できませんでした。起動元のプロセスを終了してから再実行してください。");
 }
 async function openBrowser(target) {
   const command = process.platform === "darwin" ? "open" : process.platform === "win32" ? "cmd" : "xdg-open";

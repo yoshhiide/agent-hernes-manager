@@ -5,10 +5,10 @@ import path from "node:path";
 import test from "node:test";
 
 async function serverFixture() {
-  const root = await mkdtemp(path.join(tmpdir(), "agent-hernes-manager-gui-")); await mkdir(path.join(root, "skills", "codex", "sample-skill"), { recursive: true }); await mkdir(path.join(root, "skills", "codex", "sample-dependency"), { recursive: true });
+  const root = await mkdtemp(path.join(tmpdir(), "agent-harness-manager-gui-")); await mkdir(path.join(root, "skills", "codex", "sample-skill"), { recursive: true }); await mkdir(path.join(root, "skills", "codex", "sample-dependency"), { recursive: true });
   await writeFile(path.join(root, "skills", "codex", "sample-skill", "skill.yaml"), `id: sample-skill\nkind: skill\nversion: 1.0.0\ndescription: UI テスト。\nprovenance: { sourceId: local, sourceRef: abc, license: MIT }\ncompatibility: { codex: ">=1.0.0" }\ndependencies: [sample-dependency]\ncapabilities: []\ninstall: { scopes: [project] }\nentrypoint: SKILL.md\nagentsMdRecommendations:\n  - id: sample-workflow\n    title: テスト用の利用導線\n    useWhen: テスト用 skill を呼び出すとき。\n    entrypoints: [{ kind: skill, id: sample-skill, label: $sample-skill }]\n    content: |-\n      ## テスト用 skill\n      \`$sample-skill\` skill を使用する。\n`); await writeFile(path.join(root, "skills", "codex", "sample-skill", "SKILL.md"), "---\nname: sample\ndescription: sample\n---\n");
   await writeFile(path.join(root, "skills", "codex", "sample-dependency", "skill.yaml"), `id: sample-dependency\nkind: skill\nversion: 1.0.0\ndescription: 依存関係の UI テスト。\nprovenance: { sourceId: local, sourceRef: abc, license: MIT }\ncompatibility: { codex: ">=1.0.0" }\ndependencies: []\ncapabilities: []\ninstall: { scopes: [project] }\nentrypoint: SKILL.md\n`); await writeFile(path.join(root, "skills", "codex", "sample-dependency", "SKILL.md"), "---\nname: sample-dependency\ndescription: sample dependency\n---\n");
-  process.env.AGENT_HERNES_MANAGER_ROOT = root; const { createServer } = await import(`./server.mjs?${Date.now()}`); const server = createServer(); await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve)); return { root, server, url: `http://127.0.0.1:${server.address().port}` };
+  process.env.AGENT_HARNESS_MANAGER_ROOT = root; const { createServer } = await import(`./server.mjs?${Date.now()}`); const server = createServer(); await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve)); return { root, server, url: `http://127.0.0.1:${server.address().port}` };
 }
 test("ローカル UI はカタログと導入計画 API を提供する", async () => {
   const { root, server, url } = await serverFixture();
@@ -23,5 +23,5 @@ test("ローカル UI はカタログと導入計画 API を提供する", async
     const resolvedResponse = await fetch(`${url}/api/plan`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(resolvedRequest) }); const resolved = await resolvedResponse.json(); assert.equal(resolved.operations.find((operation) => operation.id === "sample-skill").status, "replace"); assert.equal(resolved.operations.find((operation) => operation.id === "sample-dependency").status, "copy");
     const applyResponse = await fetch(`${url}/api/apply`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(resolvedRequest) }); assert.equal(applyResponse.status, 200); assert.match(await readFile(existing, "utf8"), /name: sample/);
   }
-  finally { await new Promise((resolve) => server.close(resolve)); await rm(root, { recursive: true }); delete process.env.AGENT_HERNES_MANAGER_ROOT; }
+  finally { await new Promise((resolve) => server.close(resolve)); await rm(root, { recursive: true }); delete process.env.AGENT_HARNESS_MANAGER_ROOT; }
 });

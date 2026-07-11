@@ -8,6 +8,6 @@
 
 guidance は明示したリネーム対応が必須です。plugin はカタログ manifest から公式の `.codex-plugin/plugin.json` を参照します。MCP と hook は必要能力を明記し、導入前の計画で見えるようにします。
 
-plugin、skill、subagent、MCP に利用場面と呼び出し入口を `AGENTS.md` へ案内する必要があるときは、manifest の `agentsMdRecommendations` に登録する。推奨は、使用場面、入口コンポーネント、コピー可能な Markdown を持ち、導入される依存グラフの外部を入口として参照してはならない。このメタデータは導入先の `AGENTS.md` を自動変更せず、Agent Hernes Manager の表示・コピーだけに使う。Agent Hernes Manager は本文を登録元コンポーネント ID の `codex-guide` コメントで囲うため、manifest の本文に同じ囲いを重複して記載しない。詳細は [AGENTS.md 利用導線](agents-md-recommendations.md) を参照する。
+plugin、skill、subagent、MCP に利用場面と呼び出し入口を `AGENTS.md` へ案内する必要があるときは、manifest の `agentsMdRecommendations` に登録する。推奨は、使用場面、入口コンポーネント、コピー可能な Markdown を持ち、導入される依存グラフの外部を入口として参照してはならない。このメタデータは導入先の `AGENTS.md` を自動変更せず、Agent Harness Manager の表示・コピーだけに使う。Agent Harness Manager は本文を登録元コンポーネント ID の `codex-guide` コメントで囲うため、manifest の本文に同じ囲いを重複して記載しない。詳細は [AGENTS.md 利用導線](agents-md-recommendations.md) を参照する。
 
 外部または他プロジェクトから正式ツリーへ昇格した guidance、skill、MCP、subagent は、少なくとも一つの plugin の直接依存に含める。plugin を導入単位、kit を複数 plugin を束ねる選択単位とする。個別コンポーネントの選択は高度な用途として残してよいが、通常の導入案内では plugin を起点にする。`imports/` 内のレビュー資料はこの規則の対象外であり、導入できない。

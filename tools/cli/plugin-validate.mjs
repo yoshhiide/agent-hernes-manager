@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 
-const root = path.resolve(process.env.AGENT_HERNES_MANAGER_ROOT ?? path.resolve(import.meta.dirname, "../.."));
+const root = path.resolve(process.env.AGENT_HARNESS_MANAGER_ROOT ?? path.resolve(import.meta.dirname, "../.."));
 const errors = [];
 const exists = async (file) => { try { await fs.access(file); return true; } catch { return false; } };
 for (const entry of await fs.readdir(path.join(root, "plugins"), { withFileTypes: true })) if (entry.isDirectory()) {

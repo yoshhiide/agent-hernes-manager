@@ -6,7 +6,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { applyPlan, loadCatalog, plan } from "../core/harness.mjs";
 
-const root = path.resolve(process.env.AGENT_HERNES_MANAGER_ROOT ?? path.resolve(import.meta.dirname, "../.."));
+const root = path.resolve(process.env.AGENT_HARNESS_MANAGER_ROOT ?? path.resolve(import.meta.dirname, "../.."));
 const publicDir = path.join(import.meta.dirname, "public");
 const port = Number(process.env.PORT ?? 4177);
 const buildId = process.env.HARNESS_GUI_BUILD_ID ?? "direct";
@@ -51,4 +51,4 @@ export function createServer() {
     } catch (error) { return response(res, error.code === "ENOENT" ? 404 : 500, { error: error.message }); }
   });
 }
-if (process.argv[1] === new URL(import.meta.url).pathname) createServer().listen(port, "127.0.0.1", () => console.log(`Agent Hernes Manager: http://127.0.0.1:${port}`));
+if (process.argv[1] === new URL(import.meta.url).pathname) createServer().listen(port, "127.0.0.1", () => console.log(`Agent Harness Manager: http://127.0.0.1:${port}`));

@@ -1,7 +1,7 @@
 {
-  "name": "agent-hernes-manager-local",
+  "name": "agent-harness-manager-local",
   "interface": {
-    "displayName": "Agent Hernes Manager"
+    "displayName": "Agent Harness Manager"
   },
   "plugins": []
 }

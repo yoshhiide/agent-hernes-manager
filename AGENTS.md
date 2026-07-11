@@ -1,4 +1,4 @@
-# agent-hernes-manager
+# agent-harness-manager
 
 - 利用者向け文書と UI は日本語で記述する。コマンドは `mise run <task>` を入口とし、JavaScript を変更した場合は `mise run check` を実行する。
 - UI で左端だけのアクセントバー（`border-left`）を状態表示に使わない。

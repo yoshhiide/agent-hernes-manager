@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://agent-hernes-manager.local/schemas/component.schema.json",
+  "$id": "https://agent-harness-manager.local/schemas/component.schema.json",
   "title": "共通コンポーネント manifest",
   "type": "object",
   "required": ["id", "kind", "version", "description", "provenance", "compatibility", "dependencies", "capabilities", "install"],

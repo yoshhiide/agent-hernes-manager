@@ -1,5 +1,5 @@
 {
-  "name": "agent-hernes-manager",
+  "name": "agent-harness-manager",
   "private": true,
   "type": "module",
   "scripts": {

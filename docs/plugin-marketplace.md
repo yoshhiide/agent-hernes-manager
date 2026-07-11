@@ -5,7 +5,7 @@ plugin は、skill、MCP、hook、connector 設定を公式の一つの配布単
 このリポジトリの marketplace は `.agents/plugins/marketplace.json` です。利用する前にリポジトリを marketplace として Codex へ追加し、デスクトップアプリを再起動して plugin を導入します。
 
 ```bash
-codex plugin marketplace add /絶対パス/agent-hernes-manager
+codex plugin marketplace add /絶対パス/agent-harness-manager
 ```
 
 plugin を変更した場合は、plugin のキャッシュを更新して再導入します。plugin の manifest、skill、MCP、hook を変えるときは、必ず `mise run plugin-validate` と `mise run check` を実行します。

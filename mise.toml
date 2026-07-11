@@ -34,9 +34,9 @@ description = "カタログの一覧、導入計画、適用、状態確認を�
 run = 'npm run harness -- "$@"'
 
 [tasks.gui]
-description = "ローカル Agent Hernes Manager を起動し、既定ブラウザで開く"
+description = "ローカル Agent Harness Manager を起動し、既定ブラウザで開く"
 run = "node tools/gui/open-manager.mjs"
 
 [tasks.gui-server]
-description = "ローカル Agent Hernes Manager を起動する（ブラウザは自動で開かない）"
+description = "ローカル Agent Harness Manager を起動する（ブラウザは自動で開かない）"
 run = "node tools/gui/open-manager.mjs --no-open"

@@ -3,7 +3,7 @@ import path from "node:path";
 import process from "node:process";
 import YAML from "yaml";
 
-const root = path.resolve(process.env.AGENT_HERNES_MANAGER_ROOT ?? path.resolve(import.meta.dirname, "../.."));
+const root = path.resolve(process.env.AGENT_HARNESS_MANAGER_ROOT ?? path.resolve(import.meta.dirname, "../.."));
 const kinds = new Map([
   ["guidance", ["guidance", "guidance.yaml"]], ["skill", ["skills", "skill.yaml"]],
   ["mcp", ["mcps", "mcp.yaml"]], ["subagent", ["subagents", "subagent.yaml"]],

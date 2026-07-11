@@ -24,7 +24,7 @@ agentsMdRecommendations:
       ## テスト用 skill
       \`$workflow-sample\` skill を使用する。
 `;
-async function fixture() { const root = await mkdtemp(path.join(tmpdir(), "agent-hernes-manager-")); const target = await mkdtemp(path.join(tmpdir(), "agent-target-")); const dir = path.join(root, "skills", "codex", "workflow-sample"); await mkdir(dir, { recursive: true }); await writeFile(path.join(dir, "skill.yaml"), manifest); await writeFile(path.join(dir, "SKILL.md"), "---\nname: sample\ndescription: sample\n---\n"); return { root, target }; }
+async function fixture() { const root = await mkdtemp(path.join(tmpdir(), "agent-harness-manager-")); const target = await mkdtemp(path.join(tmpdir(), "agent-target-")); const dir = path.join(root, "skills", "codex", "workflow-sample"); await mkdir(dir, { recursive: true }); await writeFile(path.join(dir, "skill.yaml"), manifest); await writeFile(path.join(dir, "SKILL.md"), "---\nname: sample\ndescription: sample\n---\n"); return { root, target }; }
 test("dry-run は導入先を変更せず、適用後は冪等になる", async () => {
   const { root, target } = await fixture();
   try {
@@ -84,7 +84,7 @@ test("管理済みファイルの変更と未解決依存関係を検出する",
   } finally { await rm(root, { recursive: true }); await rm(target, { recursive: true }); }
 });
 test("subagent の Codex 設定を .codex/agents へ導入する", async () => {
-  const root = await mkdtemp(path.join(tmpdir(), "agent-hernes-manager-subagent-")); const target = await mkdtemp(path.join(tmpdir(), "agent-target-"));
+  const root = await mkdtemp(path.join(tmpdir(), "agent-harness-manager-subagent-")); const target = await mkdtemp(path.join(tmpdir(), "agent-target-"));
   try {
     const dir = path.join(root, "subagents", "task-sample"); await mkdir(dir, { recursive: true });
     await writeFile(path.join(dir, "subagent.yaml"), `id: task-sample\nkind: subagent\nversion: 1.0.0\ndescription: テスト用 subagent。\nprovenance: { sourceId: local, sourceRef: test, license: UNLICENSED }\ncompatibility: { codex: \">=1.0.0\" }\ndependencies: []\ncapabilities: []\ninstall: { scopes: [user, project] }\nrole: role.md\ncodexConfig: codex-agent.toml\n`);
