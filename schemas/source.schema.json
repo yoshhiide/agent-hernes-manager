@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"ソース登録","type":"object","required":["id","repository","ref","license","trust"],"properties":{"id":{"type":"string","pattern":"^[a-z0-9]+(?:-[a-z0-9]+)*$"},"repository":{"type":"string"},"ref":{"type":"string"},"license":{"type":"string"},"trust":{"enum":["unreviewed","reviewed","trusted"]}}}

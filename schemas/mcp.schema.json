@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"MCP manifest","allOf":[{"$ref":"component.schema.json"}],"properties":{"kind":{"const":"mcp"},"configExample":{"type":"string"}},"required":["configExample"]}

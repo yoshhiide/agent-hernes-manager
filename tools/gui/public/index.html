@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <title>Agent Hernes Manager — ローカル導入管理</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">作業領域へ移動</a>
+  <header class="appbar">
+    <div class="product">
+      <span class="product-mark" aria-hidden="true">H</span>
+      <div class="product-name"><h1>Agent Hernes Manager</h1><p>ローカル導入管理</p></div>
+    </div>
+    <div class="app-status">
+      <span class="connection"><span class="connection-dot" aria-hidden="true"></span>ローカル接続</span>
+      <span id="selection" class="selection">導入候補 0 件</span>
+    </div>
+  </header>
+
+  <main id="workspace">
+    <aside class="catalog panel" aria-labelledby="catalog-title">
+      <div class="panel-heading">
+        <div><p class="section-kicker">カタログ</p><h2 id="catalog-title">ハーネス</h2></div>
+        <span id="catalog-count" class="count">0 件</span>
+      </div>
+      <label class="search-field">
+        <span class="sr-only">カタログを検索</span>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" name="catalog-search" type="search" autocomplete="off" placeholder="名称・説明・種別を検索…">
+      </label>
+      <div id="filters" class="filters" role="group" aria-label="種別で絞り込む"></div>
+      <div id="items" class="items" tabindex="-1" aria-live="polite"></div>
+    </aside>
+
+    <section class="workspace" aria-label="ハーネスの詳細と導入計画">
+      <nav class="workflow panel" aria-label="導入手順">
+        <ol>
+          <li data-flow="select"><span>1</span><div><strong>ハーネス</strong><small>導入候補を選ぶ</small></div></li>
+          <li data-flow="target"><span>2</span><div><strong>導入先</strong><small>フォルダを選ぶ</small></div></li>
+          <li data-flow="review"><span>3</span><div><strong>確認</strong><small>変更内容を見る</small></div></li>
+          <li data-flow="apply"><span>4</span><div><strong>適用</strong><small>ファイルを書き込む</small></div></li>
+        </ol>
+      </nav>
+      <section class="panel selection-tray" aria-labelledby="selection-tray-title">
+        <div class="selection-tray-heading">
+          <div><p class="section-kicker">選択内容</p><div class="selection-tray-title"><h2 id="selection-tray-title">導入候補</h2><span id="selection-tray-count" class="count">0 件</span></div></div>
+          <button id="selection-reset" type="button" disabled>すべて解除</button>
+        </div>
+        <div id="selection-items" class="selection-items" aria-live="polite"><p class="selection-empty">導入候補はまだありません。</p></div>
+        <p id="selection-related" class="selection-related" hidden></p>
+      </section>
+      <section class="panel detail" id="detail" aria-live="polite">
+        <div class="empty-state"><span class="empty-symbol" aria-hidden="true">◇</span><h2>ハーネスを選択</h2><p>左の一覧から詳細を開くと、構成・由来・必要能力を確認できます。</p></div>
+      </section>
+
+      <section class="panel plan" aria-labelledby="plan-title">
+        <div class="panel-heading">
+          <div><p class="section-kicker">導入先</p><h2 id="plan-title">変更計画</h2></div>
+          <span id="plan-summary" class="badge neutral">未作成</span>
+        </div>
+        <div class="target-form">
+          <div class="field-group"><span id="target-field-label" class="field-label">対象ディレクトリ</span><button id="select-target" class="folder-picker" type="button" aria-labelledby="target-field-label target-label"><span class="folder-icon" aria-hidden="true">▱</span><span id="target-label">フォルダを選択</span><span class="folder-action">選択…</span></button><span id="target-error" class="field-error" aria-live="polite"></span></div>
+          <div class="field-group custom-select"><span id="scope-field-label" class="field-label">導入スコープ</span><button id="scope-trigger" class="select-trigger" type="button" aria-labelledby="scope-field-label scope-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="scope-options"><span id="scope-label">プロジェクト</span><span class="chevron" aria-hidden="true">⌄</span></button><div id="scope-options" class="select-popover" role="listbox" aria-label="導入スコープ" hidden><button type="button" role="option" data-scope="project" aria-selected="true"><strong>プロジェクト</strong><small>選択したリポジトリだけで使用</small></button><button type="button" role="option" data-scope="user" aria-selected="false"><strong>利用者</strong><small>すべてのプロジェクトで使用</small></button></div></div>
+          <button id="create-plan" class="primary" type="button">変更を確認</button>
+        </div>
+        <div id="plan-result" class="plan-result" aria-live="polite">
+          <div class="next-action"><span class="next-action-icon" aria-hidden="true">1</span><div><p>次にすること</p><strong id="next-action">左の一覧から導入したいハーネスを追加してください。</strong></div></div>
+        </div>
+        <div id="plan-actions" class="plan-actions"><p id="plan-hint">計画の作成後に適用できます。</p><button id="apply" type="button" disabled>計画を適用</button></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="global-status" class="sr-only" role="status" aria-live="polite"></div>
+  <dialog id="apply-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-content">
+      <div><p class="section-kicker">最終確認</p><h2 id="dialog-title">変更計画を適用しますか？</h2></div>
+      <p id="dialog-description">対象ディレクトリへファイルを書き込み、lock 状態を更新します。</p>
+      <div class="dialog-actions"><button value="cancel">キャンセル</button><button id="confirm-apply" class="primary" value="confirm">適用する</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

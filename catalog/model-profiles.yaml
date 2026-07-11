@@ -1,0 +1,21 @@
+version: 1
+profiles:
+  portable-inherit:
+    description: 正本を特定モデルへ固定せず、導入先の親セッション設定を継承するための記録用プロファイル。
+    model: null
+    reasoningEffort: null
+  sol-xhigh:
+    description: オーケストレーション、不具合探索、複数領域を横断する調査専用の高精度プロファイル。
+    model: gpt-5.6-sol
+    reasoningEffort: xhigh
+    allowedUses: [orchestration, defect-investigation, broad-investigation]
+  terra-max:
+    description: 設計、実装、検証、範囲が定義済みの監査に使う実行プロファイル。
+    model: gpt-5.6-terra
+    reasoningEffort: max
+    allowedUses: [planning, implementation, validation, bounded-audit]
+  luna-max:
+    description: 承認済みの事実を扱う定型的な文書化・整合性確認専用プロファイル。
+    model: gpt-5.6-luna
+    reasoningEffort: max
+    allowedUses: [documentation, deterministic-check]

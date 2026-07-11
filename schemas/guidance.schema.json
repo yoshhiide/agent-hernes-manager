@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Guidance manifest",
+  "allOf": [{ "$ref": "component.schema.json" }],
+  "properties": { "kind": { "const": "guidance" }, "entrypoint": { "type": "string", "pattern": "^AGENTS\\.(user|project|scoped)\\.md$" } },
+  "required": ["entrypoint"]
+}

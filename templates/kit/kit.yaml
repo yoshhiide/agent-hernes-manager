@@ -1,0 +1,10 @@
+id: example-kit
+kind: kit
+version: 1.0.0
+description: 複数コンポーネントをまとめる kit のテンプレート。
+provenance: { sourceId: local, sourceRef: initial, license: UNLICENSED }
+compatibility: { codex: ">=1.0.0" }
+dependencies: []
+capabilities: []
+install: { scopes: [project] }
+components: [example-skill]

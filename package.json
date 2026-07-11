@@ -1,0 +1,17 @@
+{
+  "name": "agent-hernes-manager",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node tools/cli/validate.mjs",
+    "plugin:validate": "node tools/cli/plugin-validate.mjs",
+    "import": "node tools/cli/import.mjs",
+    "import:validate": "node tools/cli/import-validate.mjs",
+    "harness": "node tools/cli/harness.mjs",
+    "gui": "node tools/gui/server.mjs",
+    "test": "node --test tools/cli/*.test.mjs tools/core/*.test.mjs tools/gui/*.test.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.8.1"
+  }
+}

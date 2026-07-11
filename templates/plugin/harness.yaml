@@ -1,0 +1,11 @@
+id: example-plugin
+kind: plugin
+version: 1.0.0
+description: 公式 plugin をカタログへ登録するテンプレート。
+provenance: { sourceId: local, sourceRef: initial, license: UNLICENSED }
+compatibility: { codex: ">=1.0.0" }
+dependencies: []
+capabilities: []
+install: { scopes: [user, project] }
+pluginManifest: .codex-plugin/plugin.json
+agentsMdRecommendations: []

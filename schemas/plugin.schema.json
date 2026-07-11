@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"Plugin catalog manifest","allOf":[{"$ref":"component.schema.json"}],"properties":{"kind":{"const":"plugin"},"pluginManifest":{"const":".codex-plugin/plugin.json"}},"required":["pluginManifest"]}

@@ -1,0 +1,7 @@
+{
+  "name": "agent-hernes-manager-local",
+  "interface": {
+    "displayName": "Agent Hernes Manager"
+  },
+  "plugins": []
+}

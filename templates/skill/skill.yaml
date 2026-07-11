@@ -1,0 +1,11 @@
+id: example-skill
+kind: skill
+version: 1.0.0
+description: 再利用可能な skill のテンプレート。
+provenance: { sourceId: local, sourceRef: initial, license: UNLICENSED }
+compatibility: { codex: ">=1.0.0" }
+dependencies: []
+capabilities: []
+install: { scopes: [project] }
+entrypoint: SKILL.md
+agentsMdRecommendations: []

@@ -1,0 +1,8 @@
+version: 1
+prefixes:
+  skill: [workflow-, domain-, tool-, integration-, policy-, platform-, harness-]
+  subagent: [task-, review-, research-, implementation-, validation-, role-, audit-]
+  plugin: [bundle-, integration-, workflow-]
+  mcp: [mcp-, integration-, tool-]
+  guidance: [user-, project-, scoped-, policy-]
+  kit: [kit-, workflow-, bundle-]

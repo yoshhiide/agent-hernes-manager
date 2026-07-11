@@ -1,0 +1,11 @@
+id: example-subagent
+kind: subagent
+version: 1.0.0
+description: subagent ロールのテンプレート。
+provenance: { sourceId: local, sourceRef: initial, license: UNLICENSED }
+compatibility: { codex: ">=1.0.0" }
+dependencies: []
+capabilities: []
+install: { scopes: [project] }
+role: role.md
+agentsMdRecommendations: []

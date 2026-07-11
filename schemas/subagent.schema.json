@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"Subagent manifest","allOf":[{"$ref":"component.schema.json"}],"properties":{"kind":{"const":"subagent"},"role":{"const":"role.md"}},"required":["role"]}

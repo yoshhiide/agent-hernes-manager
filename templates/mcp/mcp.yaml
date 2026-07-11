@@ -1,0 +1,11 @@
+id: example-mcp
+kind: mcp
+version: 1.0.0
+description: MCP 定義のテンプレート。
+provenance: { sourceId: local, sourceRef: initial, license: UNLICENSED }
+compatibility: { codex: ">=1.0.0" }
+dependencies: []
+capabilities: [network]
+install: { scopes: [user, project] }
+configExample: config.example.json
+agentsMdRecommendations: []

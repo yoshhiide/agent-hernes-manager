@@ -1,0 +1,42 @@
+[tools]
+node = "24"
+
+[tasks.install]
+description = "依存関係を lock ファイルに従って導入する"
+run = "npm ci"
+
+[tasks.validate]
+description = "カタログと manifest を検証する"
+run = "npm run validate"
+
+[tasks.plugin-validate]
+description = "公式 plugin manifest と marketplace を検証する"
+run = "npm run plugin:validate"
+
+[tasks.test]
+description = "CLI、導入計画、ローカル UI のテストを実行する"
+run = "npm test"
+
+[tasks.check]
+description = "検証とテストをまとめて実行する"
+depends = ["validate", "plugin-validate", "test"]
+
+[tasks.import]
+description = "外部ハーネスを dry-run または取り込みする"
+run = 'npm run import -- "$@"'
+
+[tasks.import-validate]
+description = "取り込み済み原本の可搬性と昇格可否を検査する"
+run = 'npm run import:validate -- "$@"'
+
+[tasks.harness]
+description = "カタログの一覧、導入計画、適用、状態確認を行う"
+run = 'npm run harness -- "$@"'
+
+[tasks.gui]
+description = "ローカル Agent Hernes Manager を起動し、既定ブラウザで開く"
+run = "node tools/gui/open-manager.mjs"
+
+[tasks.gui-server]
+description = "ローカル Agent Hernes Manager を起動する（ブラウザは自動で開かない）"
+run = "node tools/gui/open-manager.mjs --no-open"

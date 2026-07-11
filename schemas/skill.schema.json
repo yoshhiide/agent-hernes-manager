@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill manifest",
+  "allOf": [{ "$ref": "component.schema.json" }],
+  "properties": { "kind": { "const": "skill" }, "entrypoint": { "const": "SKILL.md" } },
+  "required": ["entrypoint"]
+}
