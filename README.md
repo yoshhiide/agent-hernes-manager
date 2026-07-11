@@ -2,6 +2,12 @@
 
 Codex ハーネスの取り込み、検証、導入計画、ローカル管理 UI を提供する管理基盤です。初期状態では実際の guidance、skill、MCP、subagent、plugin、kit、AGENTS テンプレート、取り込み原本を含みません。
 
+## ローカル管理 UI
+
+空のカタログでは、未登録であること、次にハーネスを追加すること、導入先と変更計画を順に確認することが分かる状態で表示します。
+
+![空のカタログを表示した Agent Hernes Manager](docs/assets/empty-catalog-ui.png)
+
 ## ディレクトリ構造
 
 ```text
